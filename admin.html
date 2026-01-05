@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NoticeNow Admin Panel</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+  />
+</head>
+<body class="admin-body">
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="assets/logo.svg" alt="NoticeNow Logo" />
+        <span>NoticeNow Admin</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="backToSiteBtn">Back to Site</button>
+        <button class="btn btn-primary" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section admin-page">
+    <div class="admin-grid">
+      <section class="admin-form">
+        <h2>Create / Update Notice</h2>
+        <p class="muted">Create new notices that will be visible on the live notice board.</p>
+        <form id="adminNoticeForm" enctype="multipart/form-data">
+          <input type="hidden" id="noticeId" name="id" />
+          <div class="form-row">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required placeholder="Semester Exam Schedule" />
+          </div>
+          <div class="form-row">
+            <label for="body">Description</label>
+            <textarea id="body" name="body" rows="3" required placeholder="Enter notice details..."></textarea>
+          </div>
+          <div class="form-row grid-2">
+            <div>
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="General">General</option>
+                <option value="Academic">Academic</option>
+                <option value="Exams">Exams</option>
+                <option value="Events">Events</option>
+                <option value="Holidays">Holidays</option>
+              </select>
+            </div>
+            <div>
+              <label for="audience">Audience</label>
+              <select id="audience" name="audience">
+                <option value="Everyone">Everyone</option>
+                <option value="Students">Students</option>
+                <option value="Teachers">Teachers</option>
+                <option value="Staff">Staff</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row grid-2">
+            <div>
+              <label for="expires_at">Expiry Date</label>
+              <input type="date" id="expires_at" name="expires_at" />
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="is_pinned" name="is_pinned" />
+              <label for="is_pinned">Pin this notice to top</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="attachment">Attachment (optional)</label>
+            <input type="file" id="attachment" name="attachment" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-large" id="saveNoticeBtn">Save Notice</button>
+          <p class="form-status" id="adminFormStatus"></p>
+        </form>
+      </section>
+
+      <section class="admin-help">
+        <h2>Manage Notices</h2>
+        <p class="muted">
+          View all notices, filter by category or audience, and delete outdated notices.
+        </p>
+        <div class="notice-filters">
+          <select id="adminCategoryFilter">
+              <option value="">All Categories</option>
+              <option value="Academic">Academic</option>
+              <option value="Events">Events</option>
+              <option value="Exams">Exams</option>
+              <option value="Holidays">Holidays</option>
+              <option value="General">General</option>
+          </select>
+
+          <select id="adminAudienceFilter">
+              <option value="">All Audiences</option>
+              <option value="Students">Students</option>
+              <option value="Teachers">Teachers</option>
+              <option value="Staff">Staff</option>
+              <option value="Everyone">Everyone</option>
+          </select>
+
+          <button class="btn btn-outline" id="adminClearFiltersBtn">Clear Filters</button>
+        </div>
+        <div class="notices-grid" id="adminNoticeList"></div>
+        <p class="empty-state" id="adminNoNoticesMsg" style="display:none;">
+          No notices found.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
